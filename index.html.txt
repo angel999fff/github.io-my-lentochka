@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS-Чат Знакомств 2005</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Канвас для падающих снежинок и ёлочки -->
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>✨ SMS-ЧАТ ЗНАКОМСТВ 2000-х ✨</h1>
+            <p class="subtitle">Оставь свой номер, найди любовь! Удаление в 1 клик.</p>
+        </header>
+
+        <!-- Лента сообщений -->
+        <main class="feed-box" id="feedBox">
+            <div class="feed-header">📺 ПРЯМОЙ ЭФИР:</div>
+            <div class="messages-list" id="messagesList"></div>
+        </main>
+
+        <!-- Форма добавления номера -->
+        <section class="form-box">
+            <form id="chatForm">
+                <div class="input-group">
+                    <input type="text" id="userName" placeholder="Твой ник (напр. Малышка_99)" maxlength="20" required>
+                    <input type="tel" id="userPhone" placeholder="Телефон (+7 999 000-00-00)" maxlength="18" required>
+                </div>
+                <textarea id="userMessage" placeholder="Текст объявления (до 120 символов)..." maxlength="120" rows="2" required></textarea>
+
+                <div class="agreements">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeOffer" required>
+                        <span>Я принимаю условия <a href="#" id="openModal">публичной оферты</a></span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agree152" required>
+                        <span>Даю согласие на публикацию и обработку номера телефона (ст. 9 и 10.1 ФЗ-152)</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">ОТПРАВИТЬ В ЭФИР 🚀</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Модальное окно с текстом оферты и 152-ФЗ -->
+    <div id="legalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Соглашение и Оферта (152-ФЗ)</h2>
+            <div class="modal-text">
+                <p><strong>1. Публичная оферта:</strong> Сервис предоставляет возможность бесплатного размещения текстовых объявлений для знакомств в развлекательных целях. Администрация не несет ответственности за содержание сообщений пользователей.</p>
+                <p><strong>2. Согласие на обработку и распространение персональных данных (ст. 152-ФЗ):</strong> Нажимая кнопку отправки, Пользователь свободно, своей волей и в своем интересе дает согласие на публикацию своего номера телефона и имени в открытом доступе для неограниченного круга лиц (ст. 10.1 ФЗ «О персональных данных»).</p>
+                <p><strong>3. Отзыв согласия:</strong> Пользователь вправе в любой момент мгновенно удалить свой номер из эфира, нажав кнопку «Убрать мой номер» рядом со своим сообщением.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
